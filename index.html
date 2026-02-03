@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Noguera | Full Stack Developer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Fira+Code:wght@300;400&family=Noto+Sans+JP:wght@300;400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'sumi-black': '#1a1a1a',
+            'rice-paper': '#f4f1ea',
+            'seal-red': '#b93b3b',
+            'stone-gray': '#595959',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            mono: ['"Fira Code"', 'monospace'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          spacing: {
+            '128': '32rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Utilities (Cursor & Noise) -->
+  <style>
+    body {
+      cursor: none;
+      background-color: #f4f1ea;
+      /* Fallback */
+      background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    .vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* Custom Cursor */
+    .cursor-dot,
+    .cursor-outline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      background-color: #b93b3b;
+    }
+
+    .cursor-outline {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #1a1a1a;
+      transition: all 0.2s;
+    }
+
+    html.dark .cursor-outline {
+      border-color: #f4f1ea;
+    }
+
+    body:hover .cursor-outline {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-rice-paper text-sumi-black font-sans leading-relaxed overflow-x-hidden antialiased transition-colors duration-300 dark:bg-sumi-black dark:text-rice-paper">
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Lang Toggle -->
+  <div class="fixed top-8 right-8 z-50 flex gap-4">
+    <button id="theme-toggle"
+      class="border border-sumi-black text-sumi-black px-4 py-2 font-mono hover:bg-sumi-black hover:text-rice-paper transition-all duration-300 dark:border-rice-paper dark:text-rice-paper dark:hover:bg-rice-paper dark:hover:text-sumi-black">
+      ☀
+    </button>
+    <button id="lang-toggle"
+      class="border border-sumi-black text-sumi-black px-4 py-2 font-mono hover:bg-sumi-black hover:text-rice-paper transition-all duration-300 dark:border-rice-paper dark:text-rice-paper dark:hover:bg-rice-paper dark:hover:text-sumi-black">ES</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="side-nav fixed left-8 top-1/2 -translate-y-1/2 hidden md:flex flex-col items-center gap-8 z-40">
+    <div
+      class="w-12 h-12 border-2 border-seal-red text-seal-red flex items-center justify-center font-serif font-bold rounded text-lg">
+      CN</div>
+    <ul class="nav-links flex flex-col gap-4 font-mono text-sm vertical-text">
+      <li><a href="#hero" class="py-2 text-stone-gray hover:text-seal-red transition-colors active">01</a></li>
+      <li><a href="#about" class="py-2 text-stone-gray hover:text-seal-red transition-colors">02</a></li>
+      <li><a href="#work" class="py-2 text-stone-gray hover:text-seal-red transition-colors">03</a></li>
+      <li><a href="#contact" class="py-2 text-stone-gray hover:text-seal-red transition-colors">04</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center py-16 relative">
+      <div
+        class="container mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-16 items-start hero-content">
+        <h1
+          class="vertical-text text-8xl md:text-9xl font-bold opacity-10 font-sans tracking-[1rem] hidden md:block kanji select-none"
+          data-i18n="hero.kanji">開発者</h1>
+        <div class="hero-text pt-20 md:pt-40">
+          <h2 class="name text-6xl md:text-8xl font-serif font-normal leading-none mb-4">Carlos Noguera</h2>
+          <p class="role font-mono text-stone-gray tracking-widest uppercase mb-8" data-i18n="hero.role">Full Stack
+            Developer.</p>
+          <p class="tagline text-2xl italic font-serif max-w-md" data-i18n="hero.tagline">Crafting digital tranquility
+            through code.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="min-h-screen flex flex-col justify-center py-16">
+      <div class="container mx-auto px-6 md:px-16">
+        <span class="font-mono text-seal-red block mb-4">02</span>
+        <h3 class="text-4xl md:text-5xl font-serif mb-16" data-i18n="about.title">The Developer</h3>
+        <div class="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-16 content-grid">
+          <div class="text-block text-xl space-y-6">
+            <p data-i18n="about.desc1">I work with the entire JS ecosystem: Node.js, React, Next.js, NestJS. I have
+              mastered the Node.js ecosystem and I always love learning and taking on challenges.</p>
+            <p data-i18n="about.desc2">My approach balances technical depth with aesthetic simplicity.</p>
+          </div>
+          <div class="skills-block border-l border-stone-gray pl-6">
+            <h4 class="font-serif text-2xl mb-4" data-i18n="about.skillsTitle">The Arsenal</h4>
+            <ul class="font-mono space-y-2 text-stone-gray">
+              <li>JavaScript / TypeScript</li>
+              <li>Node.js / NestJS</li>
+              <li>React / Next.js</li>
+              <li>PostgreSQL / MongoDB</li>
+              <li>AWS / Docker</li>
+              <li>Git / CI/CD</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="work" class="min-h-screen flex flex-col justify-center py-16">
+      <div class="container mx-auto px-6 md:px-16">
+        <span class="font-mono text-seal-red block mb-4">03</span>
+        <h3 class="text-4xl md:text-5xl font-serif mb-16" data-i18n="work.title">Selected Works</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <article
+            class="project-card p-8 border border-transparent hover:border-sumi-black hover:-translate-y-2 transition-all duration-300 dark:hover:border-rice-paper">
+            <span class="font-mono text-xs uppercase text-stone-gray tracking-widest block mb-4"
+              data-i18n="work.p1.type">E-Commerce</span>
+            <h4 class="text-3xl font-serif mb-4" data-i18n="work.p1.title">Zen Market</h4>
+            <p class="mb-8" data-i18n="work.p1.desc">A headless Shopify experience built for speed.</p>
+            <a href="#" class="inline-block text-seal-red font-mono text-sm hover:underline" data-i18n="work.link">View
+              Case -></a>
+          </article>
+
+          <!-- Project 2 -->
+          <article
+            class="project-card p-8 border border-transparent hover:border-sumi-black hover:-translate-y-2 transition-all duration-300 dark:hover:border-rice-paper">
+            <span class="font-mono text-xs uppercase text-stone-gray tracking-widest block mb-4"
+              data-i18n="work.p2.type">SaaS Platform</span>
+            <h4 class="text-3xl font-serif mb-4" data-i18n="work.p2.title">Flow State</h4>
+            <p class="mb-8" data-i18n="work.p2.desc">Productivity tool for deep work sessions.</p>
+            <a href="#" class="inline-block text-seal-red font-mono text-sm hover:underline" data-i18n="work.link">View
+              Case -></a>
+          </article>
+
+          <!-- Project 3 -->
+          <article
+            class="project-card p-8 border border-transparent hover:border-sumi-black hover:-translate-y-2 transition-all duration-300 dark:hover:border-rice-paper">
+            <span class="font-mono text-xs uppercase text-stone-gray tracking-widest block mb-4"
+              data-i18n="work.p3.type">AI Integration</span>
+            <h4 class="text-3xl font-serif mb-4" data-i18n="work.p3.title">Mindful Bot</h4>
+            <p class="mb-8" data-i18n="work.p3.desc">LLM interface with natural language processing.</p>
+            <a href="#" class="inline-block text-seal-red font-mono text-sm hover:underline" data-i18n="work.link">View
+              Case -></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="min-h-screen flex flex-col justify-center py-16">
+      <div class="container mx-auto px-6 md:px-16">
+        <span class="font-mono text-seal-red block mb-4">04</span>
+        <h3 class="text-4xl md:text-5xl font-serif mb-8 text-center" data-i18n="contact.title">Connection</h3>
+        <p class="text-2xl md:text-3xl mb-12 font-light text-center" data-i18n="contact.text">Let's build something
+          enduring
+          together.</p>
+
+        <form id="contact-form" class="max-w-2xl mx-auto space-y-8">
+          <div class="space-y-2">
+            <label for="name" class="font-mono text-stone-gray uppercase tracking-widest text-sm"
+              data-i18n="contact.form.name">Name</label>
+            <input type="text" id="name" name="name"
+              class="w-full bg-transparent border-b border-stone-gray py-2 focus:border-seal-red focus:outline-none transition-colors font-serif text-xl dark:text-rice-paper"
+              required>
+          </div>
+
+          <div class="space-y-2">
+            <label for="email" class="font-mono text-stone-gray uppercase tracking-widest text-sm"
+              data-i18n="contact.form.email">Email</label>
+            <input type="email" id="email" name="email"
+              class="w-full bg-transparent border-b border-stone-gray py-2 focus:border-seal-red focus:outline-none transition-colors font-serif text-xl dark:text-rice-paper"
+              required>
+          </div>
+
+          <div class="space-y-2">
+            <label for="message" class="font-mono text-stone-gray uppercase tracking-widest text-sm"
+              data-i18n="contact.form.message">Description</label>
+            <textarea id="message" name="message" rows="4"
+              class="w-full bg-transparent border-b border-stone-gray py-2 focus:border-seal-red focus:outline-none transition-colors font-serif text-xl resize-none dark:text-rice-paper"
+              required></textarea>
+          </div>
+
+          <div class="text-center pt-8">
+            <button type="submit"
+              class="group relative inline-flex items-center gap-4 px-8 py-4 overflow-hidden border border-sumi-black hover:bg-sumi-black hover:text-rice-paper transition-all duration-300 dark:border-rice-paper dark:hover:bg-rice-paper dark:hover:text-sumi-black">
+              <span class="font-mono uppercase tracking-widest relative z-10" data-i18n="contact.form.submit">Send
+                Message</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="flex justify-center gap-12 mt-16 socials">
+          <a href="https://github.com/CarlosNC-DEV" target="_blank"
+            class="font-mono uppercase tracking-widest text-stone-gray hover:text-sumi-black transition-colors dark:hover:text-rice-paper">GitHub</a>
+          <a href="https://www.linkedin.com/in/carlosnogueradev" target="_blank"
+            class="font-mono uppercase tracking-widest text-stone-gray hover:text-sumi-black transition-colors dark:hover:text-rice-paper">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>
